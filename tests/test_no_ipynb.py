@@ -19,7 +19,7 @@ def test_ipynb_diff_with_no_change_single() -> None:
         "Skipping .ipynb files as Jupyter dependencies are not installed.\n"
         'You can fix this by running ``pip install "black[jupyter]"``\n'
     )
-    assert expected_output in result.output
+    assert expected_output == result.output
 
 
 def test_ipynb_diff_with_no_change_dir(tmp_path: pathlib.Path) -> None:
@@ -33,4 +33,4 @@ def test_ipynb_diff_with_no_change_dir(tmp_path: pathlib.Path) -> None:
         "Skipping .ipynb files as Jupyter dependencies are not installed.\n"
         'You can fix this by running ``pip install "black[jupyter]"``\n'
     )
-    assert expected_output in result.output
+    assert expected_output == result.output
