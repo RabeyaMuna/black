@@ -36,11 +36,17 @@ jobs:
         python -m pip install --upgrade tox
 
     - name: Unit tests
+      env:
+        # tox installs today's pytest, whose new deprecation warnings fail the run: resolve as of the code's date
+        PIP_UPLOADED_PRIOR_TO: '2025-09-25T04:16:53Z'
       if: "!startsWith(matrix.python-version, 'pypy')"
       run: tox -e ci-py$(echo ${{ matrix.python-version }} | tr -d '.') -- -v 
         --color=yes
 
     - name: Unit tests (pypy)
+      env:
+        # tox installs today's pytest, whose new deprecation warnings fail the run: resolve as of the code's date
+        PIP_UPLOADED_PRIOR_TO: '2025-09-25T04:16:53Z'
       if: startsWith(matrix.python-version, 'pypy')
       run: tox -e ci-pypy3 -- -v --color=yes
 
